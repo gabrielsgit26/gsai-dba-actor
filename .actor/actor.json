@@ -1,0 +1,35 @@
+{
+    "actorSpecification": 1,
+    "name": "gsai-dba-county-scraper",
+    "title": "GSai DBA County Filings Scraper",
+    "version": "0.1",
+    "description": "Route 2 of the GSai Scout Data Engine. Scrapes new DBA/FBN filings from California county clerk public indexes. Signal: county_dba_filing.",
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "DBA filings",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["businessName", "ownerName", "zipCode", "geoZone", "filingDate", "county", "fbnNumber"]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "businessName": { "label": "Business" },
+                            "ownerName": { "label": "Owner" },
+                            "zipCode": { "label": "ZIP" },
+                            "geoZone": { "label": "Zone" },
+                            "filingDate": { "label": "Filed" },
+                            "county": { "label": "County" },
+                            "fbnNumber": { "label": "FBN #" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

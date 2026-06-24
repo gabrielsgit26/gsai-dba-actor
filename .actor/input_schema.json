@@ -1,0 +1,92 @@
+{
+    "title": "GSai DBA County Filings Scraper",
+    "description": "Scrapes new fictitious business name (DBA/FBN) filings from California county clerk public indexes. Route 2 of the GSai Scout Data Engine. Signal: county_dba_filing.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "counties": {
+            "title": "Counties",
+            "type": "array",
+            "description": "County keys to scrape. Phase 1 defaults: los_angeles, orange, san_diego, sacramento. Phase 2: riverside, san_bernardino, fresno, kern, santa_clara, alameda.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "los_angeles",
+                    "orange",
+                    "san_diego",
+                    "sacramento",
+                    "riverside",
+                    "san_bernardino",
+                    "fresno",
+                    "kern",
+                    "santa_clara",
+                    "alameda"
+                ],
+                "enumTitles": [
+                    "Los Angeles",
+                    "Orange",
+                    "San Diego",
+                    "Sacramento",
+                    "Riverside",
+                    "San Bernardino",
+                    "Fresno",
+                    "Kern",
+                    "Santa Clara",
+                    "Alameda"
+                ]
+            },
+            "default": ["los_angeles", "orange", "san_diego", "sacramento"]
+        },
+        "filingDateAfterDays": {
+            "title": "Filing window (days)",
+            "type": "integer",
+            "description": "Only keep filings from the last N days. Spec default: 30.",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 90
+        },
+        "maxRecordsPerCounty": {
+            "title": "Max records per county",
+            "type": "integer",
+            "description": "Hard cap per county per run.",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 5000
+        },
+        "includeUnverifiedCounties": {
+            "title": "Include unverified counties",
+            "type": "boolean",
+            "description": "Attempt counties whose selectors have not been verified against the live site. Default false — unverified counties are skipped with a warning.",
+            "default": false
+        },
+        "webhookUrl": {
+            "title": "Direct webhook URL (optional)",
+            "type": "string",
+            "description": "If set, records are also POSTed in batches of 100 to this URL. Default flow is dataset-only (backend pulls via ACTOR.RUN.SUCCEEDED webhook, same as other Scout routes).",
+            "editor": "textfield"
+        },
+        "webhookSecret": {
+            "title": "Webhook HMAC secret (optional)",
+            "type": "string",
+            "description": "HMAC-SHA256 secret. Signature of the raw body is sent in the x-gsai-signature header.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "customData": {
+            "title": "Custom data",
+            "type": "object",
+            "description": "Merged into every output record. signal_source is always forced to county_dba_filing.",
+            "editor": "json",
+            "default": { "signal_source": "county_dba_filing" }
+        },
+        "proxyConfig": {
+            "title": "Proxy configuration",
+            "type": "object",
+            "description": "Apify proxy settings. Residential not required — these are low-traffic public government sites.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true }
+        }
+    },
+    "required": ["counties"]
+}

@@ -1,0 +1,18 @@
+{
+    "name": "gsai-dba-county-scraper",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "GSai Scout Data Engine - Route 2: California county DBA/FBN filings",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.2.6",
+        "crawlee": "^3.11.5",
+        "playwright": "*"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}
